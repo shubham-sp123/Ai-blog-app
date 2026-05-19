@@ -4,6 +4,7 @@ const Input = React.forwardRef(function Input(
     {
         label,
         type = 'text',
+        className = '',
         ...props
     },
     ref
@@ -26,13 +27,14 @@ const Input = React.forwardRef(function Input(
                 id={id}
                 ref={ref}
                 {...props}
-                className="
-                    w-full rounded-md border border-gray-300
-                    px-3 py-2 text-sm
-                    placeholder-gray-400
-                    focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-                    disabled:bg-gray-100 disabled:cursor-not-allowed
-                "
+                className={`
+                    w-full rounded-xl border border-slate-200
+                    bg-white/90 px-4 py-3 text-sm text-slate-900
+                    placeholder-slate-400 shadow-sm
+                    focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20
+                    disabled:cursor-not-allowed disabled:bg-slate-100
+                    ${className}
+                `}
             />
         </div>
     )

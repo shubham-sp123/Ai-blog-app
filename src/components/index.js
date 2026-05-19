@@ -11,6 +11,7 @@ import Header from './Header/Header'
 import LogoutBtn from './Header/LogoutBtn'
 import Footer from './Footer/Footer'
 import Container from './container/Container'
+import HeroSlider from './HeroSlider'
 
 export {
   AuthLayout,
@@ -25,5 +26,6 @@ export {
   Header,
   LogoutBtn,
   Footer,
-  Container
+  Container,
+  HeroSlider
 }

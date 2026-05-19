@@ -1,34 +1,47 @@
+'use client'
+
 import { useEffect, useRef } from 'react'
-import Quill from 'quill'
-import 'quill/dist/quill.snow.css'
 
 function QuillEditor({ value, onChange }) {
     const editorRef = useRef(null)
     const quillRef = useRef(null)
 
     useEffect(() => {
-        if (!quillRef.current) {
-            quillRef.current = new Quill(editorRef.current, {
-                theme: 'snow',
-                modules: {
-                    toolbar: [
-                        [{ header: [1, 2, 3, false] }],
-                        ['bold', 'italic', 'underline'],
-                        [{ list: 'ordered' }, { list: 'bullet' }],
-                        ['link', 'image', 'code-block'],
-                        ['clean'],
-                    ],
-                },
-            })
+        let mounted = true
 
-            quillRef.current.on('text-change', () => {
-                onChange(quillRef.current.root.innerHTML)
-            })
+        const setupEditor = async () => {
+            if (!quillRef.current) {
+                const { default: Quill } = await import('quill')
+
+                if (!mounted || !editorRef.current) return
+
+                quillRef.current = new Quill(editorRef.current, {
+                    theme: 'snow',
+                    modules: {
+                        toolbar: [
+                            [{ header: [1, 2, 3, false] }],
+                            ['bold', 'italic', 'underline'],
+                            [{ list: 'ordered' }, { list: 'bullet' }],
+                            ['link', 'image', 'code-block'],
+                            ['clean'],
+                        ],
+                    },
+                })
+
+                quillRef.current.on('text-change', () => {
+                    onChange(quillRef.current.root.innerHTML)
+                })
+            }
+
+            if (value && quillRef.current?.root.innerHTML !== value) {
+                quillRef.current.root.innerHTML = value
+            }
         }
 
-        // Set initial value (edit post support)
-        if (value && quillRef.current.root.innerHTML !== value) {
-            quillRef.current.root.innerHTML = value
+        setupEditor()
+
+        return () => {
+            mounted = false
         }
     }, [value, onChange])
 

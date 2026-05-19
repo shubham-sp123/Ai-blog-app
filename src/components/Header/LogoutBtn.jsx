@@ -1,6 +1,6 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import authService from '../../appwrite/auth'
+import authService from '../../services/auth'
 import { logout } from '../../store/authSlice'
 
 function LogoutBtn() {
@@ -16,10 +16,10 @@ function LogoutBtn() {
         <button
             onClick={logooutHandler}
             className="
-                rounded-md px-3 py-2 text-sm font-medium
-                text-red-600
+                rounded-full px-3 py-2 text-sm font-bold
+                text-rose-600
                 transition-colors
-                hover:bg-red-50 hover:text-red-700
+                hover:bg-rose-50 hover:text-rose-700
             "
         >
             Logout

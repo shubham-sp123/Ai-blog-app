@@ -1,8 +1,10 @@
+'use client'
+
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Input, Button, Select } from "../index";
-import appwriteService from "../../appwrite/config";
-import { useNavigate } from "react-router-dom";
+import postService from "../../services/posts";
+import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 
 import QuillEditor from "../QuillEditor";
@@ -23,7 +25,7 @@ function PostForm({ post }) {
     },
   });
 
-  const navigate = useNavigate();
+  const router = useRouter();
   const userData = useSelector((state) => state.auth.userData);
 
   const contentValue = watch("content");
@@ -31,32 +33,32 @@ function PostForm({ post }) {
   const submit = async (data) => {
     if (post) {
       const file = data.image?.[0]
-        ? await appwriteService.uploadFile(data.image[0])
+        ? await postService.uploadFile(data.image[0])
         : null;
 
       if (file) {
-        appwriteService.deleteFile(post.featuredImage);
+        postService.deleteFile(post.featuredImage);
       }
 
-      const dbPost = await appwriteService.updatePost(post.$id, {
+      const dbPost = await postService.updatePost(post.$id, {
         ...data,
         featuredImage: file ? file.$id : post.featuredImage,
       });
 
       if (dbPost) {
-        navigate(`/post/${dbPost.$id}`);
+        router.push(`/post/${dbPost.$id}`);
       }
     } else {
-      const file = await appwriteService.uploadFile(data.image[0]);
+      const file = await postService.uploadFile(data.image[0]);
       if (file) {
-        const dbPost = await appwriteService.createPost({
+        const dbPost = await postService.createPost({
           ...data,
           featuredImage: file.$id,
           userId: userData.$id,
         });
 
         if (dbPost) {
-          navigate(`/post/${dbPost.$id}`);
+          router.push(`/post/${dbPost.$id}`);
         }
       }
     }
@@ -137,7 +139,7 @@ function PostForm({ post }) {
       {post && (
         <div className="overflow-hidden rounded-lg border border-gray-200">
           <img
-            src={appwriteService.getFileDownload(post.featuredImage)}
+            src={postService.getFileDownload(post.featuredImage)}
             alt={post.title}
             className="h-48 w-full object-cover"
           />
